@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Priced In — Political Economy & Business</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a08;
+      --surface: #111110;
+      --card: #161614;
+      --border: #2a2a26;
+      --accent: #c8f060;
+      --accent2: #f0c840;
+      --text: #e8e8e0;
+      --muted: #888880;
+      --dim: #444440;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* Nav */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10,10,8,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--accent2) !important; color: var(--bg) !important; }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 6rem 3rem 6rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.1em;
+    }
+
+    h1 .italic { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 1.5rem;
+      max-width: 420px;
+      font-weight: 300;
+    }
+
+    .hero-form {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 0;
+      max-width: 420px;
+    }
+
+    .hero-form input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: none;
+      padding: 0.9rem 1.2rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .hero-form input::placeholder { color: var(--dim); }
+    .hero-form input:focus { border-color: var(--accent); }
+
+    .hero-form button {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 0.9rem 1.5rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .hero-form button:hover { background: var(--accent2); }
+
+    .hero-meta {
+      margin-top: 1.25rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-right {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    /* Decorative grid lines on right side */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.3;
+    }
+
+    .issue-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      position: relative;
+      z-index: 2;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .issue-card:hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    .issue-card:nth-child(2) { margin-left: 2rem; }
+    .issue-card:nth-child(3) { margin-left: 1rem; }
+
+    .issue-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .issue-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+    }
+
+    .issue-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .issue-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--dim);
+      color: var(--muted);
+    }
+
+    /* Ticker */
+    .ticker {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.7rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      gap: 3rem;
+      animation: ticker 25s linear infinite;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .ticker-item .dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* About */
+    .about {
+      padding: 7rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h2 em { font-style: italic; color: var(--accent); }
+
+    .about-text {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 1.5rem;
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pillar {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+
+    .pillar:hover { border-color: var(--accent); }
+
+    .pillar-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--border);
+      line-height: 1;
+      min-width: 2rem;
+    }
+
+    .pillar-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Why subscribe */
+    .why {
+      padding: 7rem 3rem;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .why h2 { margin: 0 auto 1rem; }
+
+    .why-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .feature {
+      background: var(--bg);
+      padding: 2.5rem 2rem;
+      text-align: left;
+      transition: background 0.2s;
+    }
+
+    .feature:hover { background: var(--card); }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 8rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: 'PRICED IN';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 18vw;
+      font-weight: 900;
+      color: var(--surface);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -0.05em;
+    }
+
+    .cta-section > * { position: relative; z-index: 2; }
+
+    .cta-section h2 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+
+    .cta-section p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .cta-form input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: none;
+      padding: 1rem 1.2rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .cta-form input::placeholder { color: var(--dim); }
+
+    .cta-form button {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 1rem 1.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+
+    .cta-form button:hover { background: var(--accent2); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag { animation: fadeUp 0.6s ease 0.1s both; }
+    h1 { animation: fadeUp 0.6s ease 0.2s both; }
+    .hero-sub { animation: fadeUp 0.6s ease 0.3s both; }
+    .hero-form { animation: fadeUp 0.6s ease 0.4s both; }
+    .hero-meta { animation: fadeUp 0.6s ease 0.5s both; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 4rem 1.5rem; }
+      .about { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+      .features { grid-template-columns: 1fr; }
+      .why, .cta-section { padding: 4rem 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Priced <span>In</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#issues">Issues</a></li>
+      <li><a href="#subscribe" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Weekly Newsletter</div>
+      <h1>The market<br/>already <span class="italic">knows.</span><br/>Do you?</h1>
+      <p class="hero-sub">Political economy, business strategy, and the forces shaping markets — written for people who want to understand the world before it's consensus.</p>
+      <div class="hero-form" id="subscribe">
+        <input type="email" placeholder="your@email.com" />
+        <button>Subscribe Free</button>
+      </div>
+      <p class="hero-meta">Free weekly edition · No spam · Unsubscribe anytime</p>
+    </div>
+
+    <div class="hero-right" id="issues">
+      <div class="issue-card">
+        <div class="issue-num">Issue 001</div>
+        <div class="issue-title">Why Central Banks Are Playing Politics</div>
+        <div class="issue-desc">Rate decisions have never been purely economic. We unpack the political pressures shaping monetary policy in 2025.</div>
+        <div class="issue-tag">Macro · Policy</div>
+      </div>
+      <div class="issue-card">
+        <div class="issue-num">Issue 002</div>
+        <div class="issue-title">The Hidden Cost of Reshoring</div>
+        <div class="issue-desc">Every government wants manufacturing back home. Here's what that actually costs — and who pays.</div>
+        <div class="issue-tag">Trade · Business</div>
+      </div>
+      <div class="issue-card">
+        <div class="issue-num">Issue 003</div>
+        <div class="issue-title">ESG Is Broken. What Replaces It?</div>
+        <div class="issue-desc">The backlash against sustainable investing is real. But the underlying pressures haven't gone away.</div>
+        <div class="issue-tag">Finance · Politics</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span class="dot"></span> Political Economy</span>
+      <span class="ticker-item"><span class="dot"></span> Business Strategy</span>
+      <span class="ticker-item"><span class="dot"></span> Monetary Policy</span>
+      <span class="ticker-item"><span class="dot"></span> Geopolitical Risk</span>
+      <span class="ticker-item"><span class="dot"></span> Market Structure</span>
+      <span class="ticker-item"><span class="dot"></span> Fiscal Policy</span>
+      <span class="ticker-item"><span class="dot"></span> Corporate Strategy</span>
+      <span class="ticker-item"><span class="dot"></span> Trade & Supply Chains</span>
+      <span class="ticker-item"><span class="dot"></span> Political Economy</span>
+      <span class="ticker-item"><span class="dot"></span> Business Strategy</span>
+      <span class="ticker-item"><span class="dot"></span> Monetary Policy</span>
+      <span class="ticker-item"><span class="dot"></span> Geopolitical Risk</span>
+      <span class="ticker-item"><span class="dot"></span> Market Structure</span>
+      <span class="ticker-item"><span class="dot"></span> Fiscal Policy</span>
+      <span class="ticker-item"><span class="dot"></span> Corporate Strategy</span>
+      <span class="ticker-item"><span class="dot"></span> Trade & Supply Chains</span>
+    </div>
+  </div>
+
+  <section class="about" id="about">
+    <div>
+      <div class="section-label">What is Priced In?</div>
+      <h2>Analysis that gets there <em>first</em></h2>
+      <div class="about-text">
+        <p>Most financial commentary tells you what happened. Priced In tells you what it means — and what's coming next.</p>
+        <p>Every week we dig into the intersection of politics, economics, and business operations: the messy, interconnected forces that actually move markets before they show up on a Bloomberg terminal.</p>
+        <p>Written independently. No agenda. No ads.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div>
+          <div class="pillar-title">Political Economy</div>
+          <div class="pillar-desc">How power shapes markets, and how markets shape power. Policy is never just policy.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div>
+          <div class="pillar-title">Business Operations</div>
+          <div class="pillar-desc">Strategy, structure, and the decisions inside companies that determine who wins and loses.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div>
+          <div class="pillar-title">Macro Developments</div>
+          <div class="pillar-desc">The big forces — rates, trade, demographics, energy — that shape everything else.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="section-label">Why Subscribe</div>
+    <h2>Everything the market <em>hasn't</em><br/>priced in yet</h2>
+    <p class="why-sub">One email a week. Clear, independent analysis that respects your intelligence.</p>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Weekly Analysis</div>
+        <div class="feature-desc">A deep dive into one major story at the intersection of politics, economics, and business.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">Independent View</div>
+        <div class="feature-desc">No institutional bias, no ad revenue, no agenda. Just rigorous thinking.</div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Ahead of Consensus</div>
+        <div class="feature-desc">We write about what matters before it's obvious — not after everyone else has caught up.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-label">Join the list</div>
+    <h2>Start reading <em>free</em></h2>
+    <p>Every week in your inbox. No noise, no filler.</p>
+    <div class="cta-form">
+      <input type="email" placeholder="your@email.com" />
+      <button>Subscribe Free</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Priced <span>In</span></div>
+    <div class="footer-text">© 2025 Priced In · Independent Political Economy & Business Analysis</div>
+  </footer>
+
+</body>
+</html>
